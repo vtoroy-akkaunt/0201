@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="2ec828e8d82b4ec199d1a150adba65d5" Name="Diagram1">
+        <EntityTypeShape EntityType="PVeloModel.Category" Width="1.5" PointX="0.75" PointY="3.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="PVeloModel.Order" Width="1.5" PointX="3" PointY="11.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="PVeloModel.OrdersProducts" Width="1.5" PointX="5.25" PointY="3.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="PVeloModel.OrderStatus" Width="1.5" PointX="0.75" PointY="9.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="PVeloModel.PickupPoint" Width="1.5" PointX="0.75" PointY="11.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="PVeloModel.Producer" Width="1.5" PointX="0.75" PointY="6.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="PVeloModel.Product" Width="1.5" PointX="3" PointY="2.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="PVeloModel.Role" Width="1.5" PointX="1.5" PointY="17.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="PVeloModel.Seller" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="PVeloModel.sysdiagrams" Width="1.5" PointX="5.75" PointY="7" IsExpanded="true" />
+        <EntityTypeShape EntityType="PVeloModel.User" Width="1.5" PointX="0.75" PointY="14" IsExpanded="true" />
+        <AssociationConnector Association="PVeloModel.FK_Product_Category" ManuallyRouted="false" />
+        <AssociationConnector Association="PVeloModel.FK_Order_OrderStatus" ManuallyRouted="false" />
+        <AssociationConnector Association="PVeloModel.FK_Order_PickupPoint" ManuallyRouted="false" />
+        <AssociationConnector Association="PVeloModel.FK_Order_User" ManuallyRouted="false" />
+        <AssociationConnector Association="PVeloModel.FK_OrdersProducts_Order" ManuallyRouted="false" />
+        <AssociationConnector Association="PVeloModel.FK_OrdersProducts_Product" ManuallyRouted="false" />
+        <AssociationConnector Association="PVeloModel.FK_Product_Producer" ManuallyRouted="false" />
+        <AssociationConnector Association="PVeloModel.FK_Product_Seller" ManuallyRouted="false" />
+        <AssociationConnector Association="PVeloModel.FK_User_Role" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
