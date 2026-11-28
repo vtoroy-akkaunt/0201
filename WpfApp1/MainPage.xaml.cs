@@ -20,6 +20,7 @@ namespace WpfApp1 {
     public partial class MainPage : Page {
         public MainPage() {
             InitializeComponent();
+            TheListView.ItemsSource = Core.Db.Product.Select(x => new { x.Name, Image = "\\Resources\\" + x.Photo, Category = x.Category1.Name, x.Description, Producer = x.Producer1.Name, Seller = x.Seller1.Name, x.Price, x.MeasuringUnit, Remains = x.Remaining, x.Discount, FinalPrice = x.Price * (100 - x.Discount) / 100.0, DiscountNz = x.Discount != 0, DiscountGt15 = x.Discount > 15, NotAvailable = x.Remaining == 0 }).ToList();
         }
     }
 }
