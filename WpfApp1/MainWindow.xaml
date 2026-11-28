@@ -7,9 +7,11 @@
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
     <StackPanel Orientation="Vertical">
-        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Height="30px">
+            <Image Source="/Resources/icon.png" Stretch="Uniform" />
+            <Button Content="Выйти" x:Name="LogOut" Click="LogOut_Click" Visibility="Collapsed"/>
             <TextBlock x:Name="Username"/>
         </StackPanel>
-        <Frame x:Name="TheFrame"/>
+        <Frame x:Name="TheFrame" NavigationUIVisibility="Hidden"/>
     </StackPanel>
 </Window>

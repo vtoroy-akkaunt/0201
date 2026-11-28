@@ -42,6 +42,7 @@
     <DefineConstants>DEBUG;TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
+    <LangVersion>preview</LangVersion>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <PlatformTarget>AnyCPU</PlatformTarget>
@@ -51,6 +52,7 @@
     <DefineConstants>TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
+    <LangVersion>preview</LangVersion>
   </PropertyGroup>
   <PropertyGroup>
     <ApplicationIcon>icon.ico</ApplicationIcon>
@@ -197,18 +199,18 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Resources\icon.png" />
-    <None Include="Resources\picture.png" />
-    <None Include="Resources\10.JPG" />
-    <None Include="Resources\9.JPG" />
-    <None Include="Resources\8.JPG" />
-    <None Include="Resources\7.JPG" />
-    <None Include="Resources\6.JPG" />
-    <None Include="Resources\5.JPG" />
-    <None Include="Resources\4.JPG" />
-    <None Include="Resources\3.JPG" />
-    <None Include="Resources\2.JPG" />
-    <None Include="Resources\1.JPG" />
+    <Resource Include="Resources\icon.png" />
+    <Resource Include="Resources\picture.png" />
+    <Resource Include="Resources\10.JPG" />
+    <Resource Include="Resources\9.JPG" />
+    <Resource Include="Resources\8.JPG" />
+    <Resource Include="Resources\7.JPG" />
+    <Resource Include="Resources\6.JPG" />
+    <Resource Include="Resources\5.JPG" />
+    <Resource Include="Resources\4.JPG" />
+    <Resource Include="Resources\3.JPG" />
+    <Resource Include="Resources\2.JPG" />
+    <Resource Include="Resources\1.JPG" />
     <Resource Include="icon.ico" />
     <Content Include="Model1.Context.tt">
       <Generator>TextTemplatingFileGenerator</Generator>

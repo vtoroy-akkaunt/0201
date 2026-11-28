@@ -23,5 +23,10 @@ namespace WpfApp1 {
             TheFrame.Navigate(new LoginPage());
             Core.MainWindow = this;
         }
+
+        private void LogOut_Click(object sender, RoutedEventArgs e) {
+            Core.currentUser = null;
+            TheFrame.Navigate(new LoginPage());
+        }
     }
 }

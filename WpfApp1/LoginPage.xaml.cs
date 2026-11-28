@@ -32,7 +32,6 @@ namespace WpfApp1 {
                 return;
             }
             Core.currentUser = User;
-            Core.MainWindow.Username.Text = Core.currentUser.FullName;
             Core.MainWindow.TheFrame.Navigate(new MainPage());
         }
 
