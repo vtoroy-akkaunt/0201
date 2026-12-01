@@ -22,6 +22,7 @@ namespace WpfApp1 {
             InitializeComponent();
             Title = "Каталог";
             ManagerBox.Visibility = Core.currentUser == null || Core.currentUser.Role1.Name == "Авторизированный клиент" ? Visibility.Collapsed : Visibility.Visible;
+            AddProduct.Visibility = Core.currentUser == null || Core.currentUser.Role1.Name != "Администратор" ? Visibility.Collapsed : Visibility.Visible;
             FilterBox.ItemsSource = new List<Producer> { new Producer { Id = 0, Name = "Все производители" } }.Union(Core.Db.Producer.ToList()).ToList();
             FilterBox.SelectedIndex = 0;
         }

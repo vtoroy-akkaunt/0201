@@ -1,0 +1,33 @@
+﻿<Window x:Class="WpfApp1.ProductEdit"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfApp1"
+        mc:Ignorable="d"
+        Title="ProductEdit" Height="450" Width="800">
+    <StackPanel Orientation="Vertical">
+        <TextBlock Text="Фото"/>
+        <!-- Фото -->
+        <TextBlock Text="Артикул"/>
+        <TextBox x:Name="EArt"/>
+        <TextBlock Text="Категория"/>
+        <ComboBox x:Name="ECategory"/>
+        <TextBlock Text="Пол"/>
+        <ComboBox x:Name="ESex"/>
+        <TextBlock Text="Описание"/>
+        <TextBox x:Name="EDescription"/>
+        <TextBlock Text="Производитель"/>
+        <ComboBox x:Name="EProducer"/>
+        <TextBlock Text="Поставщик"/>
+        <ComboBox x:Name="ESeller"/>
+        <TextBlock Text="Цена"/>
+        <TextBox x:Name="EPrice"/>
+        <TextBlock Text="Единица измерения"/>
+        <TextBox x:Name="EMeasuringUnit"/>
+        <TextBlock Text="Количество на складе"/>
+        <TextBox x:Name="ERemains"/>
+        <TextBlock Text="Действующая скидка"/>
+        <TextBox x:Name="EDiscount"/>
+    </StackPanel>
+</Window>

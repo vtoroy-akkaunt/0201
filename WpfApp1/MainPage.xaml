@@ -25,6 +25,7 @@
             </ComboBox>
             <TextBlock Text="По возрастанию остатка:"/>
             <CheckBox x:Name="SortBox" Checked="Update" Unchecked="Update"/>
+            <Button x:Name="AddProduct" Content="Добавить товар"/>
         </StackPanel>
         <ListView x:Name="TheListView" HorizontalAlignment="Stretch" ScrollViewer.HorizontalScrollBarVisibility="Disabled" Height="Auto" Grid.Row="1">
             <ListView.ItemContainerStyle>
