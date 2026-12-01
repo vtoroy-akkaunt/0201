@@ -20,13 +20,19 @@ namespace WpfApp1 {
     public partial class MainWindow : Window {
         public MainWindow() {
             InitializeComponent();
-            TheFrame.Navigate(new LoginPage());
+            NavigateTo(new LoginPage());
             Core.MainWindow = this;
         }
 
         private void LogOut_Click(object sender, RoutedEventArgs e) {
             Core.currentUser = null;
-            TheFrame.Navigate(new LoginPage());
+            NavigateTo(new LoginPage());
+        }
+
+        public void NavigateTo(Page Page)
+        {
+            TheFrame.Navigate(Page);
+            Title = Page.Title;
         }
     }
 }

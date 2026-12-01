@@ -15,10 +15,10 @@
                 <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
                 <Style.Triggers>
                     <DataTrigger Binding="{Binding DiscountGt15}" Value="True">
-                        <Setter Property="Background" Value="#483D8B"/>
+                        <Setter Property="Background" Value="#2E8B57"/>
                     </DataTrigger>
                     <DataTrigger Binding="{Binding NotAvailable}" Value="True">
-                        <Setter Property="Background" Value="Gray"/>
+                        <Setter Property="Background" Value="#00aaff"/>
                     </DataTrigger>
                 </Style.Triggers>
             </Style>
@@ -42,14 +42,14 @@
                         <TextBlock FontWeight="Bold" TextWrapping="Wrap">
                             <TextBlock.Text>
                                 <MultiBinding StringFormat="{}{0} | {1}">
-                                    <Binding Path="Category"/>
+                                    <Binding Path="Category0"/>
                                     <Binding Path="Name"/>
                                 </MultiBinding>
                             </TextBlock.Text>
                         </TextBlock>
                         <TextBlock Text="{Binding Description, StringFormat='Описание товара: {0}'}" TextWrapping="Wrap"/>
-                        <TextBlock Text="{Binding Producer, StringFormat='Производитель: {0}'}" TextWrapping="Wrap"/>
-                        <TextBlock Text="{Binding Seller, StringFormat='Поставщик: {0}'}" TextWrapping="Wrap"/>
+                        <TextBlock Text="{Binding Producer1.Name, StringFormat='Производитель: {0}'}" TextWrapping="Wrap"/>
+                        <TextBlock Text="{Binding Seller1.Name, StringFormat='Поставщик: {0}'}" TextWrapping="Wrap"/>
                         <TextBlock Text="{Binding Price, StringFormat='Цена: {0}'}" TextWrapping="Wrap">
                             <TextBlock.Style>
                                 <Style TargetType="TextBlock">

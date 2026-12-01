@@ -4,7 +4,7 @@
   <edmx:Runtime>
     <!-- SSDL content -->
     <edmx:StorageModels>
-      <Schema Namespace="PVeloModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+      <Schema Namespace="Хранилище FootwearDbModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
         <EntityType Name="Category">
           <Key>
             <PropertyRef Name="Id" />
@@ -21,17 +21,17 @@
           <Property Name="DeliveryAt" Type="datetime" Nullable="false" />
           <Property Name="PickupPoint" Type="int" Nullable="false" />
           <Property Name="User" Type="int" Nullable="false" />
-          <Property Name="Code" Type="int" Nullable="false" />
+          <Property Name="Coder" Type="int" Nullable="false" />
           <Property Name="Status" Type="int" Nullable="false" />
         </EntityType>
-        <EntityType Name="OrdersProducts">
+        <EntityType Name="OrderLine">
           <Key>
             <PropertyRef Name="Order" />
             <PropertyRef Name="Product" />
           </Key>
           <Property Name="Order" Type="int" Nullable="false" />
-          <Property Name="Count" Type="int" Nullable="false" />
           <Property Name="Product" Type="int" Nullable="false" />
+          <Property Name="Count" Type="int" Nullable="false" />
         </EntityType>
         <EntityType Name="OrderStatus">
           <Key>
@@ -59,14 +59,14 @@
             <PropertyRef Name="Id" />
           </Key>
           <Property Name="Art" Type="nvarchar" MaxLength="255" Nullable="false" />
-          <Property Name="Name" Type="nvarchar" MaxLength="255" Nullable="false" />
-          <Property Name="MeasuringUnit" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Category" Type="int" Nullable="false" />
+          <Property Name="MeasuringUnit" Type="nvarchar" MaxLength="255" Nullable="false" />
           <Property Name="Price" Type="int" Nullable="false" />
           <Property Name="Seller" Type="int" Nullable="false" />
           <Property Name="Producer" Type="int" Nullable="false" />
-          <Property Name="Category" Type="int" Nullable="false" />
+          <Property Name="Sex" Type="bit" Nullable="false" />
           <Property Name="Discount" Type="int" Nullable="false" />
-          <Property Name="Remaining" Type="int" Nullable="false" />
+          <Property Name="Remains" Type="int" Nullable="false" />
           <Property Name="Description" Type="nvarchar" MaxLength="255" Nullable="false" />
           <Property Name="Photo" Type="nvarchar" MaxLength="255" />
           <Property Name="Id" Type="int" Nullable="false" />
@@ -141,26 +141,26 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_OrdersProducts_Order">
+        <Association Name="FK_OrderLine_Order">
           <End Role="Order" Type="Self.Order" Multiplicity="1" />
-          <End Role="OrdersProducts" Type="Self.OrdersProducts" Multiplicity="*" />
+          <End Role="OrderLine" Type="Self.OrderLine" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="Order">
               <PropertyRef Name="Id" />
             </Principal>
-            <Dependent Role="OrdersProducts">
+            <Dependent Role="OrderLine">
               <PropertyRef Name="Order" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_OrdersProducts_Product">
+        <Association Name="FK_OrderLine_Product">
           <End Role="Product" Type="Self.Product" Multiplicity="1" />
-          <End Role="OrdersProducts" Type="Self.OrdersProducts" Multiplicity="*" />
+          <End Role="OrderLine" Type="Self.OrderLine" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="Product">
               <PropertyRef Name="Id" />
             </Principal>
-            <Dependent Role="OrdersProducts">
+            <Dependent Role="OrderLine">
               <PropertyRef Name="Product" />
             </Dependent>
           </ReferentialConstraint>
@@ -213,10 +213,10 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <EntityContainer Name="PVeloModelStoreContainer">
+        <EntityContainer Name="Хранилище FootwearDbModelContainer">
           <EntitySet Name="Category" EntityType="Self.Category" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Order" EntityType="Self.Order" Schema="dbo" store:Type="Tables" />
-          <EntitySet Name="OrdersProducts" EntityType="Self.OrdersProducts" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="OrderLine" EntityType="Self.OrderLine" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="OrderStatus" EntityType="Self.OrderStatus" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PickupPoint" EntityType="Self.PickupPoint" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Producer" EntityType="Self.Producer" Schema="dbo" store:Type="Tables" />
@@ -237,13 +237,13 @@
             <End Role="User" EntitySet="User" />
             <End Role="Order" EntitySet="Order" />
           </AssociationSet>
-          <AssociationSet Name="FK_OrdersProducts_Order" Association="Self.FK_OrdersProducts_Order">
+          <AssociationSet Name="FK_OrderLine_Order" Association="Self.FK_OrderLine_Order">
             <End Role="Order" EntitySet="Order" />
-            <End Role="OrdersProducts" EntitySet="OrdersProducts" />
+            <End Role="OrderLine" EntitySet="OrderLine" />
           </AssociationSet>
-          <AssociationSet Name="FK_OrdersProducts_Product" Association="Self.FK_OrdersProducts_Product">
+          <AssociationSet Name="FK_OrderLine_Product" Association="Self.FK_OrderLine_Product">
             <End Role="Product" EntitySet="Product" />
-            <End Role="OrdersProducts" EntitySet="OrdersProducts" />
+            <End Role="OrderLine" EntitySet="OrderLine" />
           </AssociationSet>
           <AssociationSet Name="FK_Product_Category" Association="Self.FK_Product_Category">
             <End Role="Category" EntitySet="Category" />
@@ -266,7 +266,7 @@
     </edmx:StorageModels>
     <!-- CSDL content -->
     <edmx:ConceptualModels>
-      <Schema Namespace="PVeloModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+      <Schema Namespace="FootwearDbModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
         <EntityType Name="Category">
           <Key>
             <PropertyRef Name="Id" />
@@ -289,18 +289,18 @@
           <NavigationProperty Name="OrderStatus" Relationship="Self.FK_Order_OrderStatus" FromRole="Order" ToRole="OrderStatus" />
           <NavigationProperty Name="PickupPoint1" Relationship="Self.FK_Order_PickupPoint" FromRole="Order" ToRole="PickupPoint" />
           <NavigationProperty Name="User1" Relationship="Self.FK_Order_User" FromRole="Order" ToRole="User" />
-          <NavigationProperty Name="OrdersProducts" Relationship="Self.FK_OrdersProducts_Order" FromRole="Order" ToRole="OrdersProducts" />
+          <NavigationProperty Name="OrderLine" Relationship="Self.FK_OrderLine_Order" FromRole="Order" ToRole="OrderLine" />
         </EntityType>
-        <EntityType Name="OrdersProducts">
+        <EntityType Name="OrderLine">
           <Key>
             <PropertyRef Name="Order" />
             <PropertyRef Name="Product" />
           </Key>
           <Property Name="Order" Type="Int32" Nullable="false" />
-          <Property Name="Count" Type="Int32" Nullable="false" />
           <Property Name="Product" Type="Int32" Nullable="false" />
-          <NavigationProperty Name="Order1" Relationship="Self.FK_OrdersProducts_Order" FromRole="OrdersProducts" ToRole="Order" />
-          <NavigationProperty Name="Product1" Relationship="Self.FK_OrdersProducts_Product" FromRole="OrdersProducts" ToRole="Product" />
+          <Property Name="Count" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Order1" Relationship="Self.FK_OrderLine_Order" FromRole="OrderLine" ToRole="Order" />
+          <NavigationProperty Name="Product1" Relationship="Self.FK_OrderLine_Product" FromRole="OrderLine" ToRole="Product" />
         </EntityType>
         <EntityType Name="OrderStatus">
           <Key>
@@ -331,19 +331,19 @@
             <PropertyRef Name="Id" />
           </Key>
           <Property Name="Art" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="Name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="MeasuringUnit" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Category" Type="Int32" Nullable="false" />
+          <Property Name="MeasuringUnit" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="Price" Type="Int32" Nullable="false" />
           <Property Name="Seller" Type="Int32" Nullable="false" />
           <Property Name="Producer" Type="Int32" Nullable="false" />
-          <Property Name="Category" Type="Int32" Nullable="false" />
+          <Property Name="Sex" Type="Boolean" Nullable="false" />
           <Property Name="Discount" Type="Int32" Nullable="false" />
-          <Property Name="Remaining" Type="Int32" Nullable="false" />
+          <Property Name="Remains" Type="Int32" Nullable="false" />
           <Property Name="Description" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="Photo" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
           <Property Name="Id" Type="Int32" Nullable="false" />
           <NavigationProperty Name="Category1" Relationship="Self.FK_Product_Category" FromRole="Product" ToRole="Category" />
-          <NavigationProperty Name="OrdersProducts" Relationship="Self.FK_OrdersProducts_Product" FromRole="Product" ToRole="OrdersProducts" />
+          <NavigationProperty Name="OrderLine" Relationship="Self.FK_OrderLine_Product" FromRole="Product" ToRole="OrderLine" />
           <NavigationProperty Name="Producer1" Relationship="Self.FK_Product_Producer" FromRole="Product" ToRole="Producer" />
           <NavigationProperty Name="Seller1" Relationship="Self.FK_Product_Seller" FromRole="Product" ToRole="Seller" />
         </EntityType>
@@ -433,26 +433,26 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_OrdersProducts_Order">
+        <Association Name="FK_OrderLine_Order">
           <End Role="Order" Type="Self.Order" Multiplicity="1" />
-          <End Role="OrdersProducts" Type="Self.OrdersProducts" Multiplicity="*" />
+          <End Role="OrderLine" Type="Self.OrderLine" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="Order">
               <PropertyRef Name="Id" />
             </Principal>
-            <Dependent Role="OrdersProducts">
+            <Dependent Role="OrderLine">
               <PropertyRef Name="Order" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_OrdersProducts_Product">
+        <Association Name="FK_OrderLine_Product">
           <End Role="Product" Type="Self.Product" Multiplicity="1" />
-          <End Role="OrdersProducts" Type="Self.OrdersProducts" Multiplicity="*" />
+          <End Role="OrderLine" Type="Self.OrderLine" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="Product">
               <PropertyRef Name="Id" />
             </Principal>
-            <Dependent Role="OrdersProducts">
+            <Dependent Role="OrderLine">
               <PropertyRef Name="Product" />
             </Dependent>
           </ReferentialConstraint>
@@ -493,10 +493,10 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <EntityContainer Name="PVeloEntities" annotation:LazyLoadingEnabled="true">
+        <EntityContainer Name="FootwearDbEntities1" annotation:LazyLoadingEnabled="true">
           <EntitySet Name="Category" EntityType="Self.Category" />
           <EntitySet Name="Order" EntityType="Self.Order" />
-          <EntitySet Name="OrdersProducts" EntityType="Self.OrdersProducts" />
+          <EntitySet Name="OrderLine" EntityType="Self.OrderLine" />
           <EntitySet Name="OrderStatus" EntityType="Self.OrderStatus" />
           <EntitySet Name="PickupPoint" EntityType="Self.PickupPoint" />
           <EntitySet Name="Producer" EntityType="Self.Producer" />
@@ -521,13 +521,13 @@
             <End Role="User" EntitySet="User" />
             <End Role="Order" EntitySet="Order" />
           </AssociationSet>
-          <AssociationSet Name="FK_OrdersProducts_Order" Association="Self.FK_OrdersProducts_Order">
+          <AssociationSet Name="FK_OrderLine_Order" Association="Self.FK_OrderLine_Order">
             <End Role="Order" EntitySet="Order" />
-            <End Role="OrdersProducts" EntitySet="OrdersProducts" />
+            <End Role="OrderLine" EntitySet="OrderLine" />
           </AssociationSet>
-          <AssociationSet Name="FK_OrdersProducts_Product" Association="Self.FK_OrdersProducts_Product">
+          <AssociationSet Name="FK_OrderLine_Product" Association="Self.FK_OrderLine_Product">
             <End Role="Product" EntitySet="Product" />
-            <End Role="OrdersProducts" EntitySet="OrdersProducts" />
+            <End Role="OrderLine" EntitySet="OrderLine" />
           </AssociationSet>
           <AssociationSet Name="FK_Product_Producer" Association="Self.FK_Product_Producer">
             <End Role="Producer" EntitySet="Producer" />
@@ -547,9 +547,9 @@
     <!-- C-S mapping content -->
     <edmx:Mappings>
       <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
-        <EntityContainerMapping StorageEntityContainer="PVeloModelStoreContainer" CdmEntityContainer="PVeloEntities">
+        <EntityContainerMapping StorageEntityContainer="Хранилище FootwearDbModelContainer" CdmEntityContainer="FootwearDbEntities1">
           <EntitySetMapping Name="Category">
-            <EntityTypeMapping TypeName="PVeloModel.Category">
+            <EntityTypeMapping TypeName="FootwearDbModel.Category">
               <MappingFragment StoreEntitySet="Category">
                 <ScalarProperty Name="Id" ColumnName="Id" />
                 <ScalarProperty Name="Name" ColumnName="Name" />
@@ -557,29 +557,29 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="Order">
-            <EntityTypeMapping TypeName="PVeloModel.Order">
+            <EntityTypeMapping TypeName="FootwearDbModel.Order">
               <MappingFragment StoreEntitySet="Order">
                 <ScalarProperty Name="Id" ColumnName="Id" />
                 <ScalarProperty Name="OrderedAt" ColumnName="OrderedAt" />
                 <ScalarProperty Name="DeliveryAt" ColumnName="DeliveryAt" />
                 <ScalarProperty Name="PickupPoint" ColumnName="PickupPoint" />
                 <ScalarProperty Name="User" ColumnName="User" />
-                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="Code" ColumnName="Coder" />
                 <ScalarProperty Name="Status" ColumnName="Status" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="OrdersProducts">
-            <EntityTypeMapping TypeName="PVeloModel.OrdersProducts">
-              <MappingFragment StoreEntitySet="OrdersProducts">
+          <EntitySetMapping Name="OrderLine">
+            <EntityTypeMapping TypeName="FootwearDbModel.OrderLine">
+              <MappingFragment StoreEntitySet="OrderLine">
                 <ScalarProperty Name="Order" ColumnName="Order" />
-                <ScalarProperty Name="Count" ColumnName="Count" />
                 <ScalarProperty Name="Product" ColumnName="Product" />
+                <ScalarProperty Name="Count" ColumnName="Count" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="OrderStatus">
-            <EntityTypeMapping TypeName="PVeloModel.OrderStatus">
+            <EntityTypeMapping TypeName="FootwearDbModel.OrderStatus">
               <MappingFragment StoreEntitySet="OrderStatus">
                 <ScalarProperty Name="Id" ColumnName="Id" />
                 <ScalarProperty Name="Name" ColumnName="Name" />
@@ -587,7 +587,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="PickupPoint">
-            <EntityTypeMapping TypeName="PVeloModel.PickupPoint">
+            <EntityTypeMapping TypeName="FootwearDbModel.PickupPoint">
               <MappingFragment StoreEntitySet="PickupPoint">
                 <ScalarProperty Name="Id" ColumnName="Id" />
                 <ScalarProperty Name="Name" ColumnName="Name" />
@@ -595,7 +595,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="Producer">
-            <EntityTypeMapping TypeName="PVeloModel.Producer">
+            <EntityTypeMapping TypeName="FootwearDbModel.Producer">
               <MappingFragment StoreEntitySet="Producer">
                 <ScalarProperty Name="Id" ColumnName="Id" />
                 <ScalarProperty Name="Name" ColumnName="Name" />
@@ -603,17 +603,17 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="Product">
-            <EntityTypeMapping TypeName="PVeloModel.Product">
+            <EntityTypeMapping TypeName="FootwearDbModel.Product">
               <MappingFragment StoreEntitySet="Product">
                 <ScalarProperty Name="Art" ColumnName="Art" />
-                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Category" ColumnName="Category" />
                 <ScalarProperty Name="MeasuringUnit" ColumnName="MeasuringUnit" />
                 <ScalarProperty Name="Price" ColumnName="Price" />
                 <ScalarProperty Name="Seller" ColumnName="Seller" />
                 <ScalarProperty Name="Producer" ColumnName="Producer" />
-                <ScalarProperty Name="Category" ColumnName="Category" />
+                <ScalarProperty Name="Sex" ColumnName="Sex" />
                 <ScalarProperty Name="Discount" ColumnName="Discount" />
-                <ScalarProperty Name="Remaining" ColumnName="Remaining" />
+                <ScalarProperty Name="Remains" ColumnName="Remains" />
                 <ScalarProperty Name="Description" ColumnName="Description" />
                 <ScalarProperty Name="Photo" ColumnName="Photo" />
                 <ScalarProperty Name="Id" ColumnName="Id" />
@@ -621,7 +621,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="Role">
-            <EntityTypeMapping TypeName="PVeloModel.Role">
+            <EntityTypeMapping TypeName="FootwearDbModel.Role">
               <MappingFragment StoreEntitySet="Role">
                 <ScalarProperty Name="Id" ColumnName="Id" />
                 <ScalarProperty Name="Name" ColumnName="Name" />
@@ -629,7 +629,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="Seller">
-            <EntityTypeMapping TypeName="PVeloModel.Seller">
+            <EntityTypeMapping TypeName="FootwearDbModel.Seller">
               <MappingFragment StoreEntitySet="Seller">
                 <ScalarProperty Name="Id" ColumnName="Id" />
                 <ScalarProperty Name="Name" ColumnName="Name" />
@@ -637,7 +637,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="sysdiagrams">
-            <EntityTypeMapping TypeName="PVeloModel.sysdiagrams">
+            <EntityTypeMapping TypeName="FootwearDbModel.sysdiagrams">
               <MappingFragment StoreEntitySet="sysdiagrams">
                 <ScalarProperty Name="name" ColumnName="name" />
                 <ScalarProperty Name="principal_id" ColumnName="principal_id" />
@@ -648,7 +648,7 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <EntitySetMapping Name="User">
-            <EntityTypeMapping TypeName="PVeloModel.User">
+            <EntityTypeMapping TypeName="FootwearDbModel.User">
               <MappingFragment StoreEntitySet="User">
                 <ScalarProperty Name="Id" ColumnName="Id" />
                 <ScalarProperty Name="Role" ColumnName="Role" />
@@ -675,7 +675,7 @@
         <DesignerProperty Name="EnablePluralization" Value="false" />
         <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
         <DesignerProperty Name="UseLegacyProvider" Value="false" />
-        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Нет" />
       </DesignerInfoPropertySet>
     </Options>
     <!-- Diagram content (shape and connector positions) -->

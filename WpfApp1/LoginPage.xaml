@@ -8,7 +8,7 @@
       d:DesignHeight="450" d:DesignWidth="800"
       Title="LoginPage">
 
-    <StackPanel Orientation="Vertical">
+    <StackPanel Orientation="Vertical" Width="300">
         <TextBlock Text="Логин"></TextBlock>
         <TextBox x:Name="TbLogin"></TextBox>
         <TextBlock Text="Пароль"></TextBlock>

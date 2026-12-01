@@ -20,6 +20,7 @@ namespace WpfApp1 {
     public partial class LoginPage : Page {
         public LoginPage() {
             InitializeComponent();
+            Title = "Вход";
         }
         private void BtnLogInClick(object sender, RoutedEventArgs e) {
             if (String.IsNullOrWhiteSpace(TbLogin.Text) || String.IsNullOrWhiteSpace(TbPassword.Text)) {
@@ -32,11 +33,11 @@ namespace WpfApp1 {
                 return;
             }
             Core.currentUser = User;
-            Core.MainWindow.TheFrame.Navigate(new MainPage());
+            Core.MainWindow.NavigateTo(new MainPage());
         }
 
         private void BtnAsGuest_Click(object sender, RoutedEventArgs e) {
-            Core.MainWindow.TheFrame.Navigate(new MainPage());
+            Core.MainWindow.NavigateTo(new MainPage());
         }
     }
 }
