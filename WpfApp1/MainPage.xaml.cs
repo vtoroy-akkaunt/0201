@@ -21,7 +21,14 @@ namespace WpfApp1 {
         public MainPage() {
             InitializeComponent();
             Title = "Каталог";
-            TheListView.ItemsSource = Core.Db.Product.ToList();
+            ManagerBox.Visibility = Core.currentUser == null || Core.currentUser.Role1.Name == "Авторизированный клиент" ? Visibility.Collapsed : Visibility.Visible;
+            FilterBox.ItemsSource = new List<Producer> { new Producer { Id = 0, Name = "Все производители" } }.Union(Core.Db.Producer.ToList()).ToList();
+            FilterBox.SelectedIndex = 0;
+        }
+
+        private void Update(object _, object __)
+        {
+            TheListView.ItemsSource = Core.Db.Product.ToList().Where(x => (x.Category0 + x.Description + x.Producer1.Name + x.Seller1.Name).Contains(SearchBox.Text)).Where(x => FilterBox.SelectedIndex == 0 || x.Producer1.Id == (FilterBox.SelectedItem as Producer).Id).OrderBy(x => SortBox.IsChecked == true ? x.Remains : -x.Remains).ToList();
         }
     }
 }

@@ -13,6 +13,7 @@
         </Grid.RowDefinitions>
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Height="30px" Grid.Row="0">
             <Image Source="/Resources/icon.png" Stretch="Uniform" />
+            <Button x:Name="BtnBack" Content="Назад" Click="BtnBack_Click" Visibility="Collapsed" />
             <Button Content="Выйти" x:Name="LogOut" Click="LogOut_Click" Visibility="Collapsed"/>
             <TextBlock x:Name="Username"/>
         </StackPanel>

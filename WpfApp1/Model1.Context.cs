@@ -13,10 +13,10 @@ namespace WpfApp1
     using System.Data.Entity;
     using System.Data.Entity.Infrastructure;
     
-    public partial class FootwearDbEntities1 : DbContext
+    public partial class FootwearDbEntities2 : DbContext
     {
-        public FootwearDbEntities1()
-            : base("name=FootwearDbEntities1")
+        public FootwearDbEntities2()
+            : base("name=FootwearDbEntities2")
         {
         }
     

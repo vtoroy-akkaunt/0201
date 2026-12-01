@@ -4,7 +4,7 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="2f21da07767e4ec4b8665fc2cf711e03" Name="Diagram1">
+      <Diagram DiagramId="40ee09a05a8b41228f9fe7b5643f8d98" Name="Diagram1">
         <EntityTypeShape EntityType="FootwearDbModel.Category" Width="1.5" PointX="0.75" PointY="3.625" IsExpanded="true" />
         <EntityTypeShape EntityType="FootwearDbModel.Order" Width="1.5" PointX="3" PointY="11.25" IsExpanded="true" />
         <EntityTypeShape EntityType="FootwearDbModel.OrderLine" Width="1.5" PointX="5.25" PointY="3.375" IsExpanded="true" />

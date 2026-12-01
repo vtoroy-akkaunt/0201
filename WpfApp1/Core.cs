@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace WpfApp1 {
     internal class Core {
-        public static FootwearDbEntities1 Db = new FootwearDbEntities1();
+        public static FootwearDbEntities2 Db = new FootwearDbEntities2();
         public static User currentUser {
             get; set {
                 field = value;

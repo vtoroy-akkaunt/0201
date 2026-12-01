@@ -21,7 +21,7 @@
           <Property Name="DeliveryAt" Type="datetime" Nullable="false" />
           <Property Name="PickupPoint" Type="int" Nullable="false" />
           <Property Name="User" Type="int" Nullable="false" />
-          <Property Name="Coder" Type="int" Nullable="false" />
+          <Property Name="Code" Type="int" Nullable="false" />
           <Property Name="Status" Type="int" Nullable="false" />
         </EntityType>
         <EntityType Name="OrderLine">
@@ -61,7 +61,7 @@
           <Property Name="Art" Type="nvarchar" MaxLength="255" Nullable="false" />
           <Property Name="Category" Type="int" Nullable="false" />
           <Property Name="MeasuringUnit" Type="nvarchar" MaxLength="255" Nullable="false" />
-          <Property Name="Price" Type="int" Nullable="false" />
+          <Property Name="Price" Type="decimal" Precision="18" Scale="2" Nullable="false" />
           <Property Name="Seller" Type="int" Nullable="false" />
           <Property Name="Producer" Type="int" Nullable="false" />
           <Property Name="Sex" Type="bit" Nullable="false" />
@@ -333,7 +333,7 @@
           <Property Name="Art" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="Category" Type="Int32" Nullable="false" />
           <Property Name="MeasuringUnit" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="Price" Type="Int32" Nullable="false" />
+          <Property Name="Price" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
           <Property Name="Seller" Type="Int32" Nullable="false" />
           <Property Name="Producer" Type="Int32" Nullable="false" />
           <Property Name="Sex" Type="Boolean" Nullable="false" />
@@ -493,7 +493,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <EntityContainer Name="FootwearDbEntities1" annotation:LazyLoadingEnabled="true">
+        <EntityContainer Name="FootwearDbEntities2" annotation:LazyLoadingEnabled="true">
           <EntitySet Name="Category" EntityType="Self.Category" />
           <EntitySet Name="Order" EntityType="Self.Order" />
           <EntitySet Name="OrderLine" EntityType="Self.OrderLine" />
@@ -547,7 +547,7 @@
     <!-- C-S mapping content -->
     <edmx:Mappings>
       <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
-        <EntityContainerMapping StorageEntityContainer="Хранилище FootwearDbModelContainer" CdmEntityContainer="FootwearDbEntities1">
+        <EntityContainerMapping StorageEntityContainer="Хранилище FootwearDbModelContainer" CdmEntityContainer="FootwearDbEntities2">
           <EntitySetMapping Name="Category">
             <EntityTypeMapping TypeName="FootwearDbModel.Category">
               <MappingFragment StoreEntitySet="Category">
@@ -564,7 +564,7 @@
                 <ScalarProperty Name="DeliveryAt" ColumnName="DeliveryAt" />
                 <ScalarProperty Name="PickupPoint" ColumnName="PickupPoint" />
                 <ScalarProperty Name="User" ColumnName="User" />
-                <ScalarProperty Name="Code" ColumnName="Coder" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
                 <ScalarProperty Name="Status" ColumnName="Status" />
               </MappingFragment>
             </EntityTypeMapping>
