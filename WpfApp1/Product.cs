@@ -23,7 +23,7 @@ namespace WpfApp1
         public string Art { get; set; }
         public string Name { get; set; }
         public string MeasuringUnit { get; set; }
-        public int Price { get; set; }
+        public decimal Price { get; set; }
         public int Seller { get; set; }
         public int Producer { get; set; }
         public int Category { get; set; }

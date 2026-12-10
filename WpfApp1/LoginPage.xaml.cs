@@ -1,41 +1,41 @@
 using System;
-using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace WpfApp1 {
-    /// <summary>
-    /// Interaction logic for LoginPage.xaml
-    /// </summary>
     public partial class LoginPage : Page {
         public LoginPage() {
             InitializeComponent();
         }
+
         private void BtnLogInClick(object sender, RoutedEventArgs e) {
-            if (String.IsNullOrWhiteSpace(TbLogin.Text) || String.IsNullOrWhiteSpace(TbPassword.Text)) {
-                MessageBox.Show("Логин и/или пароль не могут быть пустыми!", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Exclamation);
+            string login = TbLogin.Text.Trim();
+            string password = PbPassword.Password;
+            if (string.IsNullOrWhiteSpace(login) || string.IsNullOrWhiteSpace(password)) {
+                MessageBox.Show("Введите логин и пароль.", "Внимание", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
-            var User = Core.Db.User.Where(u => u.Login == TbLogin.Text && u.Password == TbPassword.Text).FirstOrDefault();
-            if (User == null) {
-                MessageBox.Show("Неверный логин и/или пароль", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Exclamation);
-                return;
+            try {
+                User user = Core.Db.User.FirstOrDefault(u => u.Login == login && u.Password == password);
+                if (user == null) {
+                    MessageBox.Show("Неверный логин или пароль. Проверьте введенные данные и повторите попытку.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                    return;
+                }
+                Core.IsLoggedIn = true;
+                Core.currentUser = user;
+                Core.MainWindow.TheFrame.Navigate(new MainPage());
             }
-            Core.currentUser = User;
-            Core.MainWindow.TheFrame.Navigate(new MainPage());
+            catch (Exception ex) {
+                Debug.WriteLine(ex.Message);
+                MessageBox.Show("Не удалось подключиться к базе данных: " + ex.Message, "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
 
         private void BtnAsGuest_Click(object sender, RoutedEventArgs e) {
+            Core.IsLoggedIn = true;
+            Core.currentUser = null;
             Core.MainWindow.TheFrame.Navigate(new MainPage());
         }
     }
