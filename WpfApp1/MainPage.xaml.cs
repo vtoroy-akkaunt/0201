@@ -45,10 +45,10 @@ namespace WpfApp1 {
                 BtnAddProduct.Visibility = Visibility.Visible;
             }
 
-            CbFilter.Items.Add("Все диапазоны");
-            CbFilter.Items.Add("0-11,99%");
-            CbFilter.Items.Add("12-18,99%");
-            CbFilter.Items.Add("19% и более");
+            CbFilter.Items.Add("Все поставщики");
+            foreach (Seller s in Core.Db.Seller.OrderBy(x => x.Name).ToList()) {
+                CbFilter.Items.Add(s.Name);
+            }
             CbFilter.SelectedIndex = 0;
 
             CbSort.Items.Add("Без сортировки");
@@ -56,8 +56,6 @@ namespace WpfApp1 {
             CbSort.Items.Add("Количество: по убыванию");
             CbSort.Items.Add("Цена: по возрастанию");
             CbSort.Items.Add("Цена: по убыванию");
-            CbSort.Items.Add("Скидка: по возрастанию");
-            CbSort.Items.Add("Скидка: по убыванию");
             CbSort.SelectedIndex = 0;
         }
 
@@ -86,14 +84,9 @@ namespace WpfApp1 {
                         ).ToList();
                     }
 
-                    if (CbFilter.SelectedIndex == 1) {
-                        list = list.Where(p => p.Discount >= 0 && p.Discount < 12).ToList();
-                    }
-                    else if (CbFilter.SelectedIndex == 2) {
-                        list = list.Where(p => p.Discount >= 12 && p.Discount < 19).ToList();
-                    }
-                    else if (CbFilter.SelectedIndex == 3) {
-                        list = list.Where(p => p.Discount >= 19).ToList();
+                    if (CbFilter.SelectedIndex > 0) {
+                        string sellerName = CbFilter.SelectedItem.ToString();
+                        list = list.Where(p => p.Seller1 != null && p.Seller1.Name == sellerName).ToList();
                     }
 
                     switch (CbSort.SelectedIndex) {
@@ -108,12 +101,6 @@ namespace WpfApp1 {
                             break;
                         case 4:
                             list = list.OrderByDescending(p => p.Price).ToList();
-                            break;
-                        case 5:
-                            list = list.OrderBy(p => p.Discount).ToList();
-                            break;
-                        case 6:
-                            list = list.OrderByDescending(p => p.Discount).ToList();
                             break;
                     }
                 }
@@ -132,7 +119,7 @@ namespace WpfApp1 {
                     Discount = x.Discount,
                     FinalPrice = x.Price * (100 - x.Discount) / 100m,
                     DiscountNz = x.Discount > 0,
-                    DiscountGt = x.Discount > 15,
+                    DiscountGt = x.Discount > 17,
                     NotAvailable = x.Remaining == 0
                 }).ToList();
             }
