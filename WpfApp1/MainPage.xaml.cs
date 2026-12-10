@@ -45,10 +45,10 @@ namespace WpfApp1 {
                 BtnAddProduct.Visibility = Visibility.Visible;
             }
 
-            CbFilter.Items.Add("Все диапазоны");
-            CbFilter.Items.Add("0-11,99%");
-            CbFilter.Items.Add("12-18,99%");
-            CbFilter.Items.Add("19% и более");
+            CbFilter.Items.Add("Все производители");
+            foreach (Producer p in Core.Db.Producer.OrderBy(x => x.Name).ToList()) {
+                CbFilter.Items.Add(p.Name);
+            }
             CbFilter.SelectedIndex = 0;
 
             CbSort.Items.Add("Без сортировки");
@@ -86,14 +86,9 @@ namespace WpfApp1 {
                         ).ToList();
                     }
 
-                    if (CbFilter.SelectedIndex == 1) {
-                        list = list.Where(p => p.Discount >= 0 && p.Discount < 12).ToList();
-                    }
-                    else if (CbFilter.SelectedIndex == 2) {
-                        list = list.Where(p => p.Discount >= 12 && p.Discount < 19).ToList();
-                    }
-                    else if (CbFilter.SelectedIndex == 3) {
-                        list = list.Where(p => p.Discount >= 19).ToList();
+                    if (CbFilter.SelectedIndex > 0) {
+                        string producerName = CbFilter.SelectedItem.ToString();
+                        list = list.Where(p => p.Producer1 != null && p.Producer1.Name == producerName).ToList();
                     }
 
                     switch (CbSort.SelectedIndex) {
@@ -132,7 +127,7 @@ namespace WpfApp1 {
                     Discount = x.Discount,
                     FinalPrice = x.Price * (100 - x.Discount) / 100m,
                     DiscountNz = x.Discount > 0,
-                    DiscountGt = x.Discount > 15,
+                    DiscountGt = x.Discount > 12,
                     NotAvailable = x.Remaining == 0
                 }).ToList();
             }

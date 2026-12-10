@@ -54,9 +54,6 @@
     <WarningLevel>4</WarningLevel>
     <LangVersion>preview</LangVersion>
   </PropertyGroup>
-  <PropertyGroup>
-    <ApplicationIcon>icon.ico</ApplicationIcon>
-  </PropertyGroup>
   <ItemGroup>
     <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
       <HintPath>..\packages\EntityFramework.6.5.2\lib\net45\EntityFramework.dll</HintPath>
@@ -226,17 +223,16 @@
   <ItemGroup>
     <Resource Include="Resources\icon.png" />
     <Resource Include="Resources\picture.png" />
-    <Resource Include="Resources\10.JPG" />
-    <Resource Include="Resources\9.JPG" />
-    <Resource Include="Resources\8.JPG" />
-    <Resource Include="Resources\7.JPG" />
-    <Resource Include="Resources\6.JPG" />
-    <Resource Include="Resources\5.JPG" />
-    <Resource Include="Resources\4.JPG" />
-    <Resource Include="Resources\3.JPG" />
-    <Resource Include="Resources\2.JPG" />
-    <Resource Include="Resources\1.JPG" />
-    <Resource Include="icon.ico" />
+    <Resource Include="Resources\2G3280.jpg" />
+    <Resource Include="Resources\3L7RCZ.jpg" />
+    <Resource Include="Resources\3XBOTN.jpg" />
+    <Resource Include="Resources\BPV4MM.jpg" />
+    <Resource Include="Resources\F895RB.jpg" />
+    <Resource Include="Resources\JVL42J.jpg" />
+    <Resource Include="Resources\MIO8YV.jpg" />
+    <Resource Include="Resources\PMEZMH.jpg" />
+    <Resource Include="Resources\S72AM3.jpg" />
+    <Resource Include="Resources\UER2QD.jpg" />
     <Content Include="Model1.Context.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
       <DependentUpon>Model1.edmx</DependentUpon>

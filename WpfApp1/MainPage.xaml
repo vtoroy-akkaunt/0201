@@ -35,7 +35,7 @@
                     <Style.Triggers>
                         <DataTrigger Binding="{Binding DiscountGt}" Value="True">
                             <Setter Property="Background" Value="{StaticResource DiscountBg}"/>
-                            <Setter Property="Foreground" Value="White"/>
+                            <Setter Property="Foreground" Value="Black"/>
                         </DataTrigger>
                         <DataTrigger Binding="{Binding NotAvailable}" Value="True">
                             <Setter Property="Background" Value="{StaticResource OutOfStockBg}"/>
