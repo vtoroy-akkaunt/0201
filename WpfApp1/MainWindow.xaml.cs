@@ -25,7 +25,7 @@ namespace WpfApp1 {
         private void TheFrame_Navigated(object sender, NavigationEventArgs e) {
             Page page = e.Content as Page;
             if (page != null && !string.IsNullOrWhiteSpace(page.Title)) {
-                Title = page.Title + " - ООО ВелосипедДрайв";
+                Title = page.Title + " - ООО Обувь";
             }
             BtnBack.Visibility = e.Content is OrdersPage ? Visibility.Visible : Visibility.Collapsed;
         }
