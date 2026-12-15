@@ -67,6 +67,7 @@
                 <Button x:Name="BtnDelete" Content="Удалить" Background="#B22222" Foreground="White" Click="BtnDelete_Click" Visibility="Collapsed"/>
                 <Button x:Name="BtnSave" Content="Сохранить" Click="BtnSave_Click"/>
                 <Button x:Name="BtnCancel" Content="Отмена" Click="BtnCancel_Click"/>
+                <Button x:Name="BtnCalc" Content="Подсчитать" Click="BtnCalc_Click"/>
             </StackPanel>
         </Grid>
     </ScrollViewer>

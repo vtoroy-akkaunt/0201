@@ -1,3 +1,4 @@
+using ClassLibrary1;
 using Microsoft.Win32;
 using System;
 using System.Globalization;
@@ -68,49 +69,6 @@ namespace WpfApp1 {
             }
         }
 
-        // Сохранение фото с ограничением размера 300x200
-        private string SaveResizedPhoto(string srcPath) {
-            Directory.CreateDirectory(Core.ImagesDir);
-            string ext = Path.GetExtension(srcPath);
-            if (string.IsNullOrWhiteSpace(ext)) {
-                ext = ".jpg";
-            }
-            string fileName = Guid.NewGuid().ToString("N") + ext;
-            string destPath = Path.Combine(Core.ImagesDir, fileName);
-
-            using (System.Drawing.Image img = System.Drawing.Image.FromFile(srcPath)) {
-                double ratio = Math.Min(300.0 / img.Width, 200.0 / img.Height);
-                int w = img.Width;
-                int h = img.Height;
-                if (ratio < 1.0) {
-                    w = Math.Max(1, (int)(img.Width * ratio));
-                    h = Math.Max(1, (int)(img.Height * ratio));
-                }
-                using (System.Drawing.Bitmap bmp = new System.Drawing.Bitmap(w, h)) {
-                    using (System.Drawing.Graphics g = System.Drawing.Graphics.FromImage(bmp)) {
-                        g.DrawImage(img, 0, 0, w, h);
-                    }
-                    bmp.Save(destPath);
-                }
-            }
-            return fileName;
-        }
-
-        private void TryDeleteOldPhoto(string oldPhoto) {
-            if (string.IsNullOrWhiteSpace(oldPhoto) || oldPhoto.Equals("picture.png", StringComparison.OrdinalIgnoreCase)) {
-                return;
-            }
-            string oldPath = Path.Combine(Core.ImagesDir, oldPhoto);
-            if (File.Exists(oldPath)) {
-                try {
-                    File.Delete(oldPath);
-                }
-                catch (Exception ex) {
-                    Debug.WriteLine(ex.Message);
-                }
-            }
-        }
-
         private void BtnSave_Click(object sender, RoutedEventArgs e) {
             string art = TbArt.Text.Trim();
             string name = TbName.Text.Trim();
@@ -160,7 +118,7 @@ namespace WpfApp1 {
 
                 string oldPhoto = _product.Photo;
                 if (!string.IsNullOrEmpty(_newPhotoSource)) {
-                    _product.Photo = SaveResizedPhoto(_newPhotoSource);
+                    _product.Photo = Class1.SaveResizedPhoto(_newPhotoSource, Core.ImagesDir);
                 }
 
                 _product.Art = art;
@@ -177,7 +135,7 @@ namespace WpfApp1 {
                 Core.Db.SaveChanges();
 
                 if (!string.IsNullOrEmpty(_newPhotoSource) && oldPhoto != _product.Photo) {
-                    TryDeleteOldPhoto(oldPhoto);
+                    Class1.TryDeleteOldPhoto(oldPhoto, Core.ImagesDir);
                 }
 
                 DialogResult = true;
@@ -209,7 +167,7 @@ namespace WpfApp1 {
                 string oldPhoto = _product.Photo;
                 Core.Db.Product.Remove(_product);
                 Core.Db.SaveChanges();
-                TryDeleteOldPhoto(oldPhoto);
+                Class1.TryDeleteOldPhoto(oldPhoto, Core.ImagesDir);
                 DialogResult = true;
             }
             catch (Exception ex) {
@@ -220,6 +178,16 @@ namespace WpfApp1 {
 
         private void BtnCancel_Click(object sender, RoutedEventArgs e) {
             DialogResult = false;
+        }
+
+        private void BtnCalc_Click(object sender, RoutedEventArgs e)
+        {
+            if (_product == null) {
+                MessageBox.Show("Новый товар, нет данных для подсчёта", "Внимание", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+            var x = Calculation.GetQuantityForOrder(_product.Category, _product.Seller, _product.Remaining, (float)_product.Price, _product.Discount);
+            MessageBox.Show("Количество: " + x.ToString(), "Результат", MessageBoxButton.OK, MessageBoxImage.Information);
         }
     }
 }
